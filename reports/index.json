@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-11-30T20:30:00+08:00",
+  "generatedAt": "2026-12-01T08:22:33+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-11-30",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-11-30-us-am.md",
+      "title": "11月收官反弹·零信号｜NVDA微升"
+    },
     {
       "date": "2026-11-30",
       "session": "pm",
@@ -363,12 +370,6 @@
       "session": "pm",
       "file": "reports/2026-09-29-pm.md",
       "title": "缩量反抽延续｜恒瑞转等待突破"
-    },
-    {
-      "date": "2026-09-29",
-      "session": "am",
-      "file": "reports/2026-09-29-am.md",
-      "title": "缩量反抽·电池链政策启动"
     }
   ]
 }
