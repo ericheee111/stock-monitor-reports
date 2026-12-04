@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-03T20:30:00+08:00",
+  "generatedAt": "2026-12-04T08:24:45+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-03",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-03-us-am.md",
+      "title": "道指终结七连涨·零信号"
+    },
     {
       "date": "2026-12-03",
       "session": "pm",
@@ -369,12 +376,6 @@
       "session": "pm",
       "file": "reports/2026-10-13-pm.md",
       "title": "V型修复·军工领涨·无信号"
-    },
-    {
-      "date": "2026-10-13",
-      "session": "am",
-      "file": "reports/2026-10-13-am.md",
-      "title": "双创52周新低｜防御轮动"
     }
   ]
 }
