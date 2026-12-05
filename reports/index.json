@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-04T20:30:00+08:00",
+  "generatedAt": "2026-12-05T08:28:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-04",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-04-us-am.md",
+      "title": "AI链杀跌·NVDA破位｜零信号"
+    },
     {
       "date": "2026-12-04",
       "session": "pm",
@@ -371,12 +378,6 @@
       "session": "pm",
       "file": "reports/2026-10-16-pm.md",
       "title": "早盘普涨午后翻绿·军工地产启动"
-    },
-    {
-      "date": "2026-10-15",
-      "session": "am",
-      "file": "reports/2026-10-15-am.md",
-      "title": "多指数创52周新低·医药逆势无信号"
     }
   ]
 }
