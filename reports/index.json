@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-07T14:20:00+08:00",
+  "generatedAt": "2026-12-07T20:30:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-07",
+      "session": "pm",
+      "market": "us",
+      "file": "reports/2026-12-07-us-pm.md",
+      "title": "NVDA逼近前低·听证叠加｜零信号"
+    },
     {
       "date": "2026-12-07",
       "session": "pm",
@@ -372,12 +379,6 @@
       "session": "pm",
       "file": "reports/2026-10-20-pm.md",
       "title": "沪深300新低·机器人链独舞"
-    },
-    {
-      "date": "2026-10-20",
-      "session": "am",
-      "file": "reports/2026-10-20-am.md",
-      "title": "机器人链发酵·港股创新低"
     }
   ]
 }
