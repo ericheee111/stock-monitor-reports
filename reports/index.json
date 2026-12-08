@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-07T20:30:00+08:00",
+  "generatedAt": "2026-12-08T08:38:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-07",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-07-us-am.md",
+      "title": "AI链二连跌·NVDA逼近前低｜零信号"
+    },
     {
       "date": "2026-12-07",
       "session": "pm",
@@ -373,12 +380,6 @@
       "session": "am",
       "file": "reports/2026-10-21-am.md",
       "title": "成长反弹权重补跌｜仓位维持"
-    },
-    {
-      "date": "2026-10-20",
-      "session": "pm",
-      "file": "reports/2026-10-20-pm.md",
-      "title": "沪深300新低·机器人链独舞"
     }
   ]
 }
