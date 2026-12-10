@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-10T14:20:00+08:00",
+  "generatedAt": "2026-12-10T20:29:26+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-10",
+      "session": "pm",
+      "market": "us",
+      "file": "reports/2026-12-10-us-pm.md",
+      "title": "NVDA盘前微跌·CPI今夜｜零信号"
+    },
     {
       "date": "2026-12-10",
       "session": "pm",
@@ -378,12 +385,6 @@
       "session": "pm",
       "file": "reports/2026-11-05-pm.md",
       "title": "指数冲高回落｜AI应用接棒"
-    },
-    {
-      "date": "2026-11-05",
-      "session": "am",
-      "file": "reports/2026-11-05-am.md",
-      "title": "恐慌修复86%宽度｜光伏映射"
     }
   ]
 }
