@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-11T14:20:00+08:00",
+  "generatedAt": "2026-12-11T20:30:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-11",
+      "session": "pm",
+      "market": "us",
+      "file": "reports/2026-12-11-us-pm.md",
+      "title": "NVDA贴前低·盘前无实质变化｜零信号"
+    },
     {
       "date": "2026-12-11",
       "session": "pm",
@@ -380,12 +387,6 @@
       "session": "pm",
       "file": "reports/2026-11-09-pm.md",
       "title": "冲高回落｜航天链腰斩零信号"
-    },
-    {
-      "date": "2026-11-09",
-      "session": "am",
-      "file": "reports/2026-11-09-am.md",
-      "title": "恐慌修复｜商业航天链启动零信号"
     }
   ]
 }
