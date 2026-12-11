@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-10T20:29:26+08:00",
+  "generatedAt": "2026-12-11T08:22:43+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-10",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-10-us-am.md",
+      "title": "AI融资杀跌·NVDA逼近年低｜零信号"
+    },
     {
       "date": "2026-12-10",
       "session": "pm",
@@ -379,12 +386,6 @@
       "session": "am",
       "file": "reports/2026-11-06-am.md",
       "title": "外围AI抛售｜恐慌修复零信号"
-    },
-    {
-      "date": "2026-11-05",
-      "session": "pm",
-      "file": "reports/2026-11-05-pm.md",
-      "title": "指数冲高回落｜AI应用接棒"
     }
   ]
 }
