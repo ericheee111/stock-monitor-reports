@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-14T14:20:00+08:00",
+  "generatedAt": "2026-12-14T20:29:59+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-14",
+      "session": "pm",
+      "market": "us",
+      "file": "reports/2026-12-14-us-pm.md",
+      "title": "NVDA盘中破位收复｜零信号"
+    },
     {
       "date": "2026-12-14",
       "session": "pm",
@@ -381,12 +388,6 @@
       "session": "am",
       "file": "reports/2026-11-17-am.md",
       "title": "缩量新低｜零信号"
-    },
-    {
-      "date": "2026-11-10",
-      "session": "am",
-      "file": "reports/2026-11-10-am.md",
-      "title": "普涨反抽未确认｜零信号"
     }
   ]
 }
