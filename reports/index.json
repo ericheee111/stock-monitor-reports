@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-15T08:29:00+08:00",
+  "generatedAt": "2026-12-15T10:45:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-15",
+      "session": "am",
+      "market": "a_hk",
+      "file": "reports/2026-12-15-am.md",
+      "title": "两地普跌无主线·零信号"
+    },
     {
       "date": "2026-12-14",
       "session": "am",
@@ -383,12 +390,6 @@
       "session": "am",
       "file": "reports/2026-11-23-am.md",
       "title": "全球AI崩塌｜两地恐慌杀跌零信号"
-    },
-    {
-      "date": "2026-11-17",
-      "session": "pm",
-      "file": "reports/2026-11-17-pm.md",
-      "title": "弱势防守加剧｜零信号"
     }
   ]
 }
