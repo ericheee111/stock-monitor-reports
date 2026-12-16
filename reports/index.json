@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-15T20:31:49+08:00",
+  "generatedAt": "2026-12-16T08:26:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-15",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-15-us-am.md",
+      "title": "NVDA放量破位·减仓确认｜零信号"
+    },
     {
       "date": "2026-12-15",
       "session": "pm",
@@ -384,13 +391,6 @@
       "market": "us",
       "file": "reports/2026-11-23-us-am.md",
       "title": "黄仁勋复职暴涨｜中线不追零信号"
-    },
-    {
-      "date": "2026-11-23",
-      "session": "pm",
-      "market": "us",
-      "file": "reports/2026-11-23-us-pm.md",
-      "title": "盘前科技普涨｜NVDA超跌反抽未改趋势"
     }
   ]
 }
