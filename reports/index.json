@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-17T14:20:00+08:00",
+  "generatedAt": "2026-12-17T20:29:30+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-17",
+      "session": "pm",
+      "market": "us",
+      "file": "reports/2026-12-17-us-pm.md",
+      "title": "NVDA盘前反抽站前低·维持减仓"
+    },
     {
       "date": "2026-12-17",
       "session": "pm",
@@ -384,12 +391,6 @@
       "market": "us",
       "file": "reports/2026-11-25-us-am.md",
       "title": "深V反转·零信号｜警惕NVDA"
-    },
-    {
-      "date": "2026-11-25",
-      "session": "pm",
-      "file": "reports/2026-11-25-pm.md",
-      "title": "连接器中断｜零信号·等确认"
     }
   ]
 }
