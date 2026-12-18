@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-17T20:29:30+08:00",
+  "generatedAt": "2026-12-18T08:29:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-17",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-17-us-am.md",
+      "title": "芯片二连飙·NVDA收复前低｜零信号"
+    },
     {
       "date": "2026-12-17",
       "session": "pm",
@@ -384,13 +391,6 @@
       "session": "am",
       "file": "reports/2026-11-26-am.md",
       "title": "破位高开回落｜零信号·等确认"
-    },
-    {
-      "date": "2026-11-25",
-      "session": "am",
-      "market": "us",
-      "file": "reports/2026-11-25-us-am.md",
-      "title": "深V反转·零信号｜警惕NVDA"
     }
   ]
 }
