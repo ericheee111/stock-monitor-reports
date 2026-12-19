@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-18T20:30:00+08:00",
+  "generatedAt": "2026-12-19T08:29:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-18",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-18-us-am.md",
+      "title": "三巫日平稳·NVDA站上MA20｜零信号"
+    },
     {
       "date": "2026-12-18",
       "session": "pm",
@@ -386,12 +393,6 @@
       "market": "us",
       "file": "reports/2026-11-27-us-pm.md",
       "title": "盘前普涨·PCE落地｜零信号"
-    },
-    {
-      "date": "2026-11-27",
-      "session": "pm",
-      "file": "reports/2026-11-27-pm.md",
-      "title": "国常会稳市暴涨｜连接器断·零信号"
     }
   ]
 }
