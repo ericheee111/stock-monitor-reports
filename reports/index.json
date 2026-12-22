@@ -1,7 +1,13 @@
 {
-  "generatedAt": "2026-12-22T10:45:00+08:00",
+  "generatedAt": "2026-12-22T14:20:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-22",
+      "session": "pm",
+      "file": "reports/2026-12-22-pm.md",
+      "title": "连接器断·午后走弱｜零信号"
+    },
     {
       "date": "2026-12-22",
       "session": "am",
@@ -386,13 +392,6 @@
       "market": "us",
       "file": "reports/2026-11-30-us-am.md",
       "title": "11月收官反弹·零信号｜NVDA微升"
-    },
-    {
-      "date": "2026-11-30",
-      "session": "pm",
-      "market": "us",
-      "file": "reports/2026-11-30-us-pm.md",
-      "title": "盘前分化·听证临近｜零信号"
     }
   ]
 }
