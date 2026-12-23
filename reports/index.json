@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-22T20:27:27+08:00",
+  "generatedAt": "2026-12-23T08:27:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-22",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-22-us-am.md",
+      "title": "四连涨终结·NVDA破MA20｜零信号"
+    },
     {
       "date": "2026-12-22",
       "session": "pm",
@@ -386,12 +393,6 @@
       "session": "pm",
       "file": "reports/2026-12-01-pm.md",
       "title": "连接器断·昨日暴涨后回吐｜零信号"
-    },
-    {
-      "date": "2026-12-01",
-      "session": "am",
-      "file": "reports/2026-12-01-am.md",
-      "title": "连接器断·两地低开｜零信号等确认"
     }
   ]
 }
