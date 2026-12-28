@@ -1,7 +1,13 @@
 {
-  "generatedAt": "2026-12-25T14:20:00+08:00",
+  "generatedAt": "2026-12-28T10:45:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-28",
+      "session": "am",
+      "file": "reports/2026-12-28-am.md",
+      "title": "连接器断·两地低开分化｜零信号"
+    },
     {
       "date": "2026-12-25",
       "session": "pm",
@@ -385,13 +391,6 @@
       "session": "am",
       "file": "reports/2026-12-04-am.md",
       "title": "连接器断·高开回落｜零信号"
-    },
-    {
-      "date": "2026-12-03",
-      "session": "am",
-      "market": "us",
-      "file": "reports/2026-12-03-us-am.md",
-      "title": "道指终结七连涨·零信号"
     }
   ]
 }
