@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-28T14:20:00+08:00",
+  "generatedAt": "2026-12-28T20:28:22+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-28",
+      "session": "pm",
+      "market": "us",
+      "file": "reports/2026-12-28-us-pm.md",
+      "title": "NVDA盘前回落·政策反转｜零信号"
+    },
     {
       "date": "2026-12-28",
       "session": "pm",
@@ -385,12 +392,6 @@
       "market": "us",
       "file": "reports/2026-12-04-us-pm.md",
       "title": "NVDA破位·CONY预警解除｜零信号"
-    },
-    {
-      "date": "2026-12-04",
-      "session": "pm",
-      "file": "reports/2026-12-04-pm.md",
-      "title": "连接器断·午后杀跌｜零信号"
     }
   ]
 }
