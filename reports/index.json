@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-29T20:30:00+08:00",
+  "generatedAt": "2026-12-30T08:20:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-29",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-29-us-am.md",
+      "title": "两连跌纳指失守25000·零信号"
+    },
     {
       "date": "2026-12-29",
       "session": "pm",
@@ -385,13 +392,6 @@
       "market": "us",
       "file": "reports/2026-12-07-us-am.md",
       "title": "AI链二连跌·NVDA逼近前低｜零信号"
-    },
-    {
-      "date": "2026-12-07",
-      "session": "pm",
-      "market": "us",
-      "file": "reports/2026-12-07-us-pm.md",
-      "title": "NVDA逼近前低·听证叠加｜零信号"
     }
   ]
 }
