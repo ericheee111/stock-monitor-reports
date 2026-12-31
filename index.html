@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#185fa5">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>每日简报</title>
 <style>
   :root {
@@ -73,7 +74,9 @@
   .daybar { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
     padding: 12px 14px; margin-bottom: 12px; }
   .daybar .date { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
-  .daybar .edition { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .daybar .edition { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.6; cursor: pointer; }
+  .daybar .edition.clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .daybar .metaline { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .daybar details { margin-top: 8px; }
   .daybar summary { font-size: 12px; color: var(--muted); cursor: pointer; }
   .daybar .srcline { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
@@ -89,8 +92,9 @@
   .hi b { font-weight: 600; }
   .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
     margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); }
-  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a { color: var(--accent); text-decoration: none; display: inline-block; padding: 6px 4px; margin: -6px -4px; }
   .empty { color: var(--muted); text-align: center; padding: 50px 16px; }
+  .hidden { display: none !important; }
   .skel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
   .skel i { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #eef1f4 25%, #f7f9fb 50%, #eef1f4 75%);
     background-size: 200% 100%; animation: shimmer 1.2s infinite linear; margin-bottom: 10px; }
@@ -117,6 +121,12 @@
     .navlink { display: none; }
   }
   @media (min-width: 600px) { h1 { font-size: 19px; } .card { padding: 18px 22px; } }
+
+  /* 矮屏（手机横屏）：吸顶头会吃掉大半屏幕，改为随页面滚动 */
+  @media (max-height: 460px) {
+    header { position: static; }
+    main { scroll-margin-top: 8px; }
+  }
 </style>
 </head>
 <body>
@@ -188,6 +198,12 @@ let CAL_MONTH = null;
 
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* ISO 时间（2026-12-31T14:20:00+08:00）→ 2026-12-31 14:20 */
+function fmtTime(s) {
+  const v = String(s == null ? '' : s).trim();
+  const m = v.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+  return m ? m[1] + ' ' + m[2] : v;
+}
 function wdOf(ds) {
   const d = new Date(String(ds) + 'T00:00:00');
   return isNaN(d.getTime()) ? '' : WEEK[d.getDay()];
@@ -219,7 +235,7 @@ function loadIndex() {
         .sort((a, b) => b.date.localeCompare(a.date));
       DATE_SET = {};
       DATES.forEach(x => { DATE_SET[x.date] = x; });
-      document.getElementById('updated').textContent = d.generatedAt ? ('更新于 ' + d.generatedAt) : '';
+      document.getElementById('updated').textContent = d.generatedAt ? ('更新于 ' + fmtTime(d.generatedAt)) : '';
       document.getElementById('dayInfo').textContent = '共 ' + DATES.length + ' 天';
       if (DATES.length) select(DATES[0].date);
       else {
@@ -313,9 +329,9 @@ async function select(date) {
     const { text, via } = await fetchText('news/' + date + '.json');
     if (CURRENT !== date) return;
     const d = JSON.parse(text);
-    bar.innerHTML = '<div class="daybar"><div class="date">' + esc(d.date) +
-      ' <span style="font-size:13px;color:var(--muted);font-weight:400">' + esc(d.edition || '') + '</span></div>' +
-      '<div class="edition">共 ' + d.items.length + ' 条 · 生成于 ' + esc(d.publishedAt || '—') + '</div>' +
+    bar.innerHTML = '<div class="daybar"><div class="date">' + esc(d.date) + '</div>' +
+      (d.edition ? '<div class="edition clamp" title="点击展开/收起" onclick="this.classList.toggle(\'clamp\')">' + esc(d.edition) + '</div>' : '') +
+      '<div class="metaline">共 ' + d.items.length + ' 条 · 生成于 ' + esc(d.publishedAt || '—') + '</div>' +
       (d.sourceNote ? '<details><summary>信息来源说明</summary><div class="srcline">' + esc(d.sourceNote) + '</div></details>' : '') +
       '</div>';
     list.innerHTML = d.items.map((it, i) => card(it, i)).join('') +

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#185fa5">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>监控报告</title>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <style>
@@ -38,7 +39,7 @@
   header .row { max-width: 880px; margin: 0 auto; }
   header h1 { font-size: 17px; font-weight: 600; }
   header .sub { color: var(--muted); font-size: 12px; white-space: nowrap; }
-  .tabs { display: flex; gap: 4px; margin-top: 8px; }
+  .tabs { display: flex; gap: 4px; margin-top: 8px; max-width: 880px; margin-left: auto; margin-right: auto; }
   .tab { flex: 1; border: none; background: none; font: inherit; font-size: 14px; padding: 9px 4px;
     color: var(--muted); border-bottom: 2px solid transparent; cursor: pointer; }
   .tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
@@ -112,7 +113,6 @@
   .rrow:hover { border-color: var(--accent); }
   .rrow.active { background: var(--accent-soft); border-color: var(--accent); }
   .rrow .rdate { flex: 0 0 44px; font-size: 13px; font-weight: 600; color: var(--text); }
-  .rrow .rtag { flex: 0 0 auto; }
   .rrow .rt { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rrow.active .rt { color: var(--text); }
@@ -215,6 +215,12 @@
     .totop { bottom: 76px; }
     .savebar:not(.hidden) ~ .totop { bottom: 126px; }
     .navlink { display: none; }
+  }
+
+  /* 矮屏（手机横屏）：吸顶头会吃掉大半屏幕，改为随页面滚动 */
+  @media (max-height: 460px) {
+    header { position: static; }
+    main { scroll-margin-top: 8px; }
   }
 </style>
 </head>
@@ -338,6 +344,12 @@ const skeleton = () => '<div class="skel"><i style="width:46%"></i><i style="wid
   '<i style="width:92%"></i><i style="width:100%"></i><i style="width:74%"></i><i style="width:88%"></i></div>';
 
 /* ── URL 深链：?m=us&d=2026-12-30&s=am&tab=holdings ── */
+/* ISO 时间（2026-12-31T14:20:00+08:00）→ 2026-12-31 14:20 */
+function fmtTime(s) {
+  const v = String(s == null ? '' : s).trim();
+  const m = v.match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/);
+  return m ? m[1] + ' ' + m[2] : v;
+}
 function readUrl() {
   try {
     const p = new URLSearchParams(location.search);
@@ -364,7 +376,7 @@ function load() {
     .then(({ text }) => {
       const d = JSON.parse(text);
       REPORTS = (d.reports || []).filter(r => r && typeof r.date === 'string' && r.file);
-      document.getElementById('updated').textContent = d.generatedAt ? ('更新于 ' + d.generatedAt) : '';
+      document.getElementById('updated').textContent = d.generatedAt ? ('更新于 ' + fmtTime(d.generatedAt)) : '';
       document.getElementById('mkt-cn').classList.toggle('active', SELECTED_MARKET === 'cn');
       document.getElementById('mkt-us').classList.toggle('active', SELECTED_MARKET === 'us');
       buildDateCounts();
