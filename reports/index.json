@@ -1,7 +1,13 @@
 {
-  "generatedAt": "2026-12-31T10:45:00+08:00",
+  "generatedAt": "2026-12-31T14:20:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-31",
+      "session": "pm",
+      "file": "reports/2026-12-31-pm.md",
+      "title": "午后震荡走强·港半日休市｜零信号"
+    },
     {
       "date": "2026-12-31",
       "session": "am",
@@ -365,13 +371,6 @@
       "session": "am",
       "file": "reports/2026-12-10-am.md",
       "title": "连接器恢复·两地普涨｜零触发"
-    },
-    {
-      "date": "2026-12-09",
-      "session": "am",
-      "market": "us",
-      "file": "reports/2026-12-09-us-am.md",
-      "title": "加息落地·NVDA补交10-Q｜零信号"
     },
     {
       "date": "2026-12-09",
