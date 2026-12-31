@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#185fa5">
-<title>每日新闻简报</title>
+<title>每日简报</title>
 <style>
   :root {
     --bg: #f5f6f8; --card: #ffffff; --text: #1f2328; --muted: #656d76;
     --border: #d8dee4; --accent: #185fa5; --accent-soft: #e6f1fb;
-    --hi-bg: #faeeda; --hi-tx: #854f0b; --ok: #1d7a3d;
+    --hi-bg: #faeeda; --hi-tx: #854f0b; --ok: #1d7a3d; --warn: #993c1d;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
@@ -22,15 +22,41 @@
   h1 { font-size: 17px; font-weight: 600; }
   .sub { color: var(--muted); font-size: 12px; margin-left: auto; white-space: nowrap; }
   .navlink { color: var(--accent); font-size: 13px; text-decoration: none; white-space: nowrap; }
-  .dates { max-width: 880px; margin: 0 auto; display: flex; gap: 6px; overflow-x: auto;
-    padding: 9px 0 10px; scrollbar-width: none; }
-  .dates::-webkit-scrollbar { display: none; }
-  .dchip { flex: 0 0 auto; border: 1px solid var(--border); background: var(--bg); color: var(--muted);
-    border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap;
-    transition: background .15s ease, border-color .15s ease, color .15s ease; }
-  .dchip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
-  .dchip:focus-visible { outline-color: var(--accent); }
+  /* ── 日期栏 + 日历弹层 ── */
+  .datebar { max-width: 880px; margin: 0 auto; padding: 9px 0 10px; position: relative; display: flex; align-items: center; gap: 10px; }
+  .datebtn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border);
+    background: var(--card); border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 14px;
+    color: var(--text); cursor: pointer; transition: border-color .15s ease; }
+  .datebtn:hover, .datebtn.open { border-color: var(--accent); }
+  .datebtn .caret { color: var(--muted); font-size: 11px; transition: transform .2s ease; }
+  .datebtn.open .caret { transform: rotate(180deg); }
+  .dayinfo { font-size: 12px; color: var(--muted); }
+  .calwrap { position: absolute; top: calc(100% - 2px); left: 0; right: 0; z-index: 20;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    box-shadow: 0 8px 24px rgba(31,35,40,.12); animation: calin .18s ease; }
+  @keyframes calin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .calhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .calhead button { border: none; background: none; font: inherit; font-size: 18px; color: var(--muted);
+    cursor: pointer; padding: 2px 12px; border-radius: 8px; transition: background .12s ease, color .12s ease; }
+  .calhead button:hover { background: var(--bg); color: var(--text); }
+  .calmonth { font-weight: 600; font-size: 14px; }
+  .calweek { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center;
+    font-size: 11px; color: var(--muted); padding-bottom: 4px; }
+  .calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cday { position: relative; aspect-ratio: 1; border: none; background: var(--bg); border-radius: 8px;
+    font: inherit; font-size: 13px; color: var(--text); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: background .12s ease; }
+  .cday:hover { background: var(--accent-soft); }
+  .cday.zero { opacity: .32; cursor: default; }
+  .cday.zero:hover { background: var(--bg); }
+  .cday.today { box-shadow: inset 0 0 0 1px var(--accent); }
+  .cday.sel { background: var(--accent); color: #fff; font-weight: 600; }
+  .cday .dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .cday.sel .dot { background: #fff; }
+  .calfoot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 8px; }
+  .calhint { font-size: 11px; color: var(--muted); }
+  .calfoot-btn { border: none; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
   .wrap { max-width: 880px; margin: 14px auto 30px; padding: 0 12px; }
   .daybar { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
     padding: 12px 14px; margin-bottom: 12px; }
@@ -52,27 +78,75 @@
   .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
     margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); }
   .meta a { color: var(--accent); text-decoration: none; }
-  .empty { color: var(--muted); text-align: center; padding: 60px 16px; }
+  .empty { color: var(--muted); text-align: center; padding: 50px 16px; }
+  .skel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  .skel i { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, #eef1f4 25%, #f7f9fb 50%, #eef1f4 75%);
+    background-size: 200% 100%; animation: shimmer 1.2s infinite linear; margin-bottom: 10px; }
+  .skel i:last-child { margin-bottom: 0; }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .pager { display: flex; gap: 10px; margin-top: 4px; }
+  .pgbtn { flex: 1; border: 1px solid var(--border); background: var(--card); border-radius: 10px;
+    padding: 11px 10px; font: inherit; font-size: 13px; color: var(--text); cursor: pointer;
+    transition: border-color .15s ease; }
+  .pgbtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .pgbtn:disabled { opacity: .4; cursor: default; }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 4px 16px 30px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  /* ── 移动端底部导航 ── */
+  .tabbar { display: none; }
+  @media (max-width: 640px) {
+    .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+    .tb { flex: 1; text-align: center; text-decoration: none; font-size: 12px; color: var(--muted);
+      padding: 8px 4px; border-radius: 8px; }
+    .tb.active { color: var(--accent); font-weight: 600; }
+    body { padding-bottom: 64px; }
+    .navlink { display: none; }
+  }
   @media (min-width: 600px) { h1 { font-size: 19px; } .card { padding: 18px 22px; } }
 </style>
 </head>
 <body>
 <header>
   <div class="row">
-    <h1>每日新闻简报</h1>
+    <h1>每日简报</h1>
     <a class="navlink" href="reports.html">报告页 →</a>
     <div class="sub" id="updated"></div>
   </div>
-  <div class="dates" id="dates"><span class="dchip">加载中…</span></div>
+  <div class="datebar">
+    <button class="datebtn" id="dateBtn" onclick="toggleCalendar()" aria-haspopup="dialog" aria-expanded="false">
+      <span>📅</span><span id="dateBtnLabel">加载中…</span><span class="caret">▾</span>
+    </button>
+    <span class="dayinfo" id="dayInfo"></span>
+    <div class="calwrap hidden" id="calWrap" role="dialog" aria-label="选择简报日期">
+      <div class="calhead">
+        <button onclick="monthMove(-1)" aria-label="上个月">‹</button>
+        <span class="calmonth" id="calMonth"></span>
+        <button onclick="monthMove(1)" aria-label="下个月">›</button>
+      </div>
+      <div class="calweek"><span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span></div>
+      <div class="calgrid" id="calGrid"></div>
+      <div class="calfoot">
+        <span class="calhint">● 有简报 · 灰色＝无简报</span>
+        <button class="calfoot-btn" onclick="jumpToLatest()">回到最新</button>
+      </div>
+    </div>
+  </div>
 </header>
 <div class="wrap">
   <div id="daybar"></div>
   <div id="list"><div class="empty">正在载入最新简报…</div></div>
+  <div class="pager" id="pager"></div>
 </div>
 <footer>
   简报内容由 AI 基于公开信息整理，仅供研究参考，不构成投资建议。投资有风险，决策需谨慎。
 </footer>
+<nav class="tabbar">
+  <a class="tb active" href="index.html">新闻</a>
+  <a class="tb" href="reports.html">报告</a>
+  <a class="tb" href="reports.html?tab=holdings">持仓</a>
+</nav>
 <script>
 const GH_BASE = 'https://ericheee111.github.io/stock-monitor-reports/';
 const MIRROR = 'https://cdn.jsdelivr.net/gh/ericheee111/stock-monitor-reports@main/';
@@ -95,79 +169,160 @@ async function fetchText(path) {
   throw lastErr || new Error('all sources failed');
 }
 
-let DATES = [];
+let DATES = [];            /* [{date, count, edition, publishedAt}] 倒序 */
+let DATE_SET = {};
 let CURRENT = '';
+let CAL_MONTH = null;
 
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const wdOf = ds => WEEK[new Date(ds + 'T00:00:00').getDay()];
+function todayStr() {
+  const n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+}
+function skeleton() {
+  return '<div class="skel"><i style="width:52%"></i><i style="width:100%"></i><i style="width:88%"></i><i style="width:70%"></i></div>' +
+         '<div class="skel"><i style="width:44%"></i><i style="width:96%"></i><i style="width:76%"></i></div>';
+}
+
+/* ═══ 索引 ═══ */
 function loadIndex() {
   fetchText('news/index.json')
     .then(({ text }) => {
       const d = JSON.parse(text);
-      DATES = d.dates || [];
+      DATES = (d.dates || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+      DATE_SET = {};
+      DATES.forEach(x => { DATE_SET[x.date] = x; });
       document.getElementById('updated').textContent = d.generatedAt ? ('更新于 ' + d.generatedAt) : '';
-      renderDates();
+      document.getElementById('dayInfo').textContent = '共 ' + DATES.length + ' 天';
       if (DATES.length) select(DATES[0].date);
-      else document.getElementById('list').innerHTML = '<div class="empty">暂未发布简报</div>';
+      else {
+        document.getElementById('dateBtnLabel').textContent = '暂无简报';
+        document.getElementById('list').innerHTML = '<div class="empty">暂未发布简报</div>';
+      }
     })
     .catch(() => {
-      document.getElementById('dates').innerHTML = '<span class="dchip">加载失败</span>';
+      document.getElementById('dateBtnLabel').textContent = '加载失败';
       document.getElementById('list').innerHTML =
         '<div class="empty">简报索引加载失败（网络波动）<br><br>' +
-        '<a style="color:var(--accent)" href="' + GH_BASE + 'news/index.json" target="_blank">直接打开索引文件</a><br>' +
-        '<span style="font-size:12px">刷新页面可重试</span></div>';
+        '<button class="pgbtn" style="max-width:200px;margin:0 auto" onclick="loadIndex()">重试</button></div>';
     });
 }
 
-function renderDates() {
-  const box = document.getElementById('dates');
-  box.innerHTML = '';
-  DATES.forEach((d, i) => {
-    const b = document.createElement('button');
-    b.className = 'dchip' + (i === 0 ? ' active' : '');
-    b.dataset.date = d.date;
-    const wd = WEEK[new Date(d.date + 'T00:00:00').getDay()];
-    b.textContent = d.date.slice(5) + ' ' + wd + (i === 0 ? ' · 最新' : '');
-    b.onclick = () => select(d.date);
-    box.appendChild(b);
-  });
+/* ═══ 日期选择 ═══ */
+function toggleCalendar() {
+  const wrap = document.getElementById('calWrap');
+  const btn = document.getElementById('dateBtn');
+  const willOpen = wrap.classList.contains('hidden');
+  wrap.classList.toggle('hidden', !willOpen);
+  btn.classList.toggle('open', willOpen);
+  btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  if (willOpen) {
+    CAL_MONTH = (CURRENT || todayStr()).slice(0, 7);
+    renderCalendar();
+  }
 }
+function closeCalendar() {
+  document.getElementById('calWrap').classList.add('hidden');
+  document.getElementById('dateBtn').classList.remove('open');
+  document.getElementById('dateBtn').setAttribute('aria-expanded', 'false');
+}
+function monthMove(delta) {
+  const p = CAL_MONTH.split('-').map(Number);
+  const d = new Date(p[0], p[1] - 1 + delta, 1);
+  CAL_MONTH = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+  renderCalendar();
+}
+function renderCalendar() {
+  const p = CAL_MONTH.split('-').map(Number);
+  const y = p[0], m = p[1];
+  document.getElementById('calMonth').textContent = y + ' 年 ' + m + ' 月';
+  const firstDow = new Date(y, m - 1, 1).getDay();
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const tdy = todayStr();
+  let html = '';
+  for (let i = 0; i < firstDow; i++) html += '<span></span>';
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const has = !!DATE_SET[ds];
+    const cls = ['cday'];
+    if (!has) cls.push('zero');
+    if (ds === tdy) cls.push('today');
+    if (ds === CURRENT) cls.push('sel');
+    html += '<button class="' + cls.join(' ') + '"' +
+      (has ? ' onclick="pickDate(\'' + ds + '\')"' : ' aria-disabled="true"') +
+      ' aria-label="' + ds + (has ? '，有简报' : '，无简报') + '">' + d +
+      (has ? '<span class="dot"></span>' : '') + '</button>';
+  }
+  document.getElementById('calGrid').innerHTML = html;
+}
+function pickDate(ds) {
+  if (!DATE_SET[ds]) return;
+  closeCalendar();
+  select(ds);
+}
+function jumpToLatest() {
+  closeCalendar();
+  if (DATES.length) select(DATES[0].date);
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.datebar')) closeCalendar();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeCalendar();
+});
 
+/* ═══ 正文 ═══ */
 async function select(date) {
   CURRENT = date;
-  document.querySelectorAll('.dchip').forEach(c => c.classList.toggle('active', c.dataset.date === date));
-  const chip = document.querySelector('.dchip.active');
-  if (chip) chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   const bar = document.getElementById('daybar');
   const list = document.getElementById('list');
+  document.getElementById('dateBtnLabel').textContent =
+    date.slice(5) + ' ' + wdOf(date) + (DATES.length && date === DATES[0].date ? ' · 最新' : '');
   bar.innerHTML = '';
-  list.innerHTML = '<div class="empty">加载中…</div>';
+  list.innerHTML = skeleton();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  renderPager();
   try {
     const { text, via } = await fetchText('news/' + date + '.json');
     if (CURRENT !== date) return;
     const d = JSON.parse(text);
-    bar.innerHTML = '<div class="daybar"><div class="date">' + d.date +
-      ' <span style="font-size:13px;color:var(--muted);font-weight:400">' + (d.edition || '') + '</span></div>' +
-      '<div class="edition">共 ' + d.items.length + ' 条 · 生成于 ' + (d.publishedAt || '—') + '</div>' +
-      (d.sourceNote ? '<details><summary>信息来源说明</summary><div class="srcline">' + d.sourceNote + '</div></details>' : '') +
+    bar.innerHTML = '<div class="daybar"><div class="date">' + esc(d.date) +
+      ' <span style="font-size:13px;color:var(--muted);font-weight:400">' + esc(d.edition || '') + '</span></div>' +
+      '<div class="edition">共 ' + d.items.length + ' 条 · 生成于 ' + esc(d.publishedAt || '—') + '</div>' +
+      (d.sourceNote ? '<details><summary>信息来源说明</summary><div class="srcline">' + esc(d.sourceNote) + '</div></details>' : '') +
       '</div>';
     list.innerHTML = d.items.map((it, i) => card(it, i)).join('') +
       (via > 0 ? '<div class="empty" style="padding:12px;font-size:12px">（主源暂时不可达，本条经备用镜像提供）</div>' : '');
   } catch (e) {
     if (CURRENT !== date) return;
-    list.innerHTML = '<div class="empty">该日简报加载失败（网络波动），可稍后重试<br><br>' +
-      '<a style="color:var(--accent)" href="' + GH_BASE + 'news/' + date + '.json" target="_blank">打开原始数据</a></div>';
+    list.innerHTML = '<div class="empty">该日简报加载失败（网络波动）<br><br>' +
+      '<button class="pgbtn" style="max-width:200px;margin:0 auto 10px" onclick="select(\'' + date + '\')">重试</button><br>' +
+      '<a style="color:var(--accent);font-size:12px" href="' + GH_BASE + 'news/' + date + '.json" target="_blank">打开原始数据</a></div>';
   }
 }
-
-function esc(s) {
-  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function renderPager() {
+  const i = DATES.findIndex(x => x.date === CURRENT);
+  const older = i >= 0 ? DATES[i + 1] : null;
+  const newer = i > 0 ? DATES[i - 1] : null;
+  document.getElementById('pager').innerHTML =
+    '<button class="pgbtn" onclick="step(1)"' + (older ? '' : ' disabled') + '>◀ 更早一篇' +
+      (older ? '（' + older.date.slice(5) + '）' : '') + '</button>' +
+    '<button class="pgbtn" onclick="step(-1)"' + (newer ? '' : ' disabled') + '>更新一篇' +
+      (newer ? '（' + newer.date.slice(5) + '）' : '') + ' ▶</button>';
+}
+function step(dir) {
+  const i = DATES.findIndex(x => x.date === CURRENT);
+  const t = DATES[i + dir];
+  if (t) select(t.date);
 }
 
 function card(it, i) {
   const q = encodeURIComponent(it.title);
   const link = it.url
-    ? '<a href="' + esc(it.url) + '" target="_blank">原文链接</a>'
-    : '<a href="https://www.bing.com/search?q=' + q + '" target="_blank">搜索相关</a>';
+    ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">原文链接</a>'
+    : '<a href="https://www.bing.com/search?q=' + q + '" target="_blank" rel="noopener">搜索相关</a>';
   return '<article class="card">' +
     '<div class="card-top"><span class="idx">' + (i + 1) + '</span><h3>' + esc(it.title) + '</h3></div>' +
     (it.summary ? '<p class="summary">' + esc(it.summary) + '</p>' : '') +
