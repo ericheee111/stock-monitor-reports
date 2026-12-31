@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-30T20:30:00+08:00",
+  "generatedAt": "2026-12-31T08:25:00+08:00",
   "note": "2026-09-05 之前的报告由运行记录恢复存档；此后每轮扫描自动发布完整版。",
   "reports": [
+    {
+      "date": "2026-12-30",
+      "session": "am",
+      "market": "us",
+      "file": "reports/2026-12-30-us-am.md",
+      "title": "纪要偏鹰道指破5万·零信号"
+    },
     {
       "date": "2026-12-30",
       "session": "pm",
@@ -385,13 +392,6 @@
       "market": "us",
       "file": "reports/2026-12-08-us-am.md",
       "title": "深V反弹·NVDA五连跌｜零信号"
-    },
-    {
-      "date": "2026-12-08",
-      "session": "pm",
-      "market": "us",
-      "file": "reports/2026-12-08-us-pm.md",
-      "title": "NVDA盘前反抽·补交临近｜零信号"
     }
   ]
 }
