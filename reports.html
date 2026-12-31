@@ -12,6 +12,21 @@
     --border: #d8dee4; --accent: #185fa5; --accent-soft: #e6f1fb;
     --am-bg: #eaf3de; --am-tx: #3b6d11; --pm-bg: #e6f1fb; --pm-tx: #185fa5;
     --ok: #1d7a3d; --warn: #993c1d;
+    --sk1: #eef1f4; --sk2: #f7f9fb; --shadow: rgba(31,35,40,.08);
+    --us-bg: #faeeda; --us-tx: #854f0b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #9198a1;
+      --border: #30363d; --accent: #58a6ff; --accent-soft: #1b2a3a;
+      --am-bg: #1b2a1b; --am-tx: #7cc36b; --pm-bg: #1b2a3a; --pm-tx: #79b8ff;
+      --ok: #4ac26b; --warn: #e08a6b;
+      --sk1: #1f2630; --sk2: #2a3441; --shadow: rgba(0,0,0,.5);
+      --us-bg: #2b2416; --us-tx: #d9a94a;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
@@ -30,7 +45,6 @@
   .navlink { color: var(--accent); font-size: 13px; text-decoration: none; margin-left: auto; margin-right: 10px; white-space: nowrap; }
   .wrap { max-width: 880px; margin: 14px auto 30px; padding: 0 12px; }
   /* ── 报告：日期分组选择器 ── */
-  .picker { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
   .dgroup + .dgroup { border-top: 1px solid var(--border); }
   .drow { width: 100%; display: flex; align-items: center; gap: 8px; padding: 13px 16px;
     background: none; border: none; font: inherit; cursor: pointer; text-align: left; }
@@ -47,17 +61,17 @@
   .filterbar { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
   .mkt { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--card); }
   .mktbtn { border: none; background: transparent; font: inherit; font-size: 13px; color: var(--muted);
-    padding: 9px 14px; cursor: pointer; transition: background .15s ease, color .15s ease; }
+    min-height: 40px; padding: 9px 16px; cursor: pointer; transition: background .15s ease, color .15s ease; }
   .mktbtn + .mktbtn { border-left: 1px solid var(--border); }
   .mktbtn.active { background: var(--accent); color: #fff; font-weight: 600; }
-  .tag.us { background: #faeeda; color: #854f0b; }
-  .datebtn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border);
+  .tag.us { background: var(--us-bg); color: var(--us-tx); }
+  .datebtn { min-height: 40px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--border);
     background: var(--card); border-radius: 10px; padding: 9px 13px; font: inherit; font-size: 14px;
     color: var(--text); cursor: pointer; transition: border-color .15s ease; }
   .datebtn:hover, .datebtn.open { border-color: var(--accent); }
   .datebtn .caret { color: var(--muted); font-size: 11px; transition: transform .2s ease; }
   .datebtn.open .caret { transform: rotate(180deg); }
-  .clearbtn { border: 1px solid var(--border); background: var(--card); color: var(--muted);
+  .clearbtn { min-height: 40px; border: 1px solid var(--border); background: var(--card); color: var(--muted);
     border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 13px; cursor: pointer;
     transition: color .15s ease, border-color .15s ease; }
   .clearbtn:hover { color: var(--text); border-color: var(--accent); }
@@ -90,6 +104,7 @@
   .calfoot-btn { border: none; background: none; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap; }
   /* ── 精简报告列表 ── */
   .picker { margin-bottom: 12px; }
+  .picker .rrow:last-child { margin-bottom: 0; }
   .rrow { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
     background: var(--card); border: 1px solid var(--border); border-radius: 10px;
     padding: 10px 12px; margin-bottom: 8px; font: inherit; cursor: pointer;
@@ -98,7 +113,7 @@
   .rrow.active { background: var(--accent-soft); border-color: var(--accent); }
   .rrow .rdate { flex: 0 0 44px; font-size: 13px; font-weight: 600; color: var(--text); }
   .rrow .rtag { flex: 0 0 auto; }
-  .rrow .rt { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted);
+  .rrow .rt { flex: 1; min-width: 0; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .rrow.active .rt { color: var(--text); }
   .rrow .rarch { flex: 0 0 auto; font-size: 11px; color: var(--warn); }
@@ -108,14 +123,15 @@
   .tag.am { background: var(--am-bg); color: var(--am-tx); }
   .tag.pm { background: var(--pm-bg); color: var(--pm-tx); }
   /* ── 正文 ── */
-  main { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 16px; }
+  main { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 16px; scroll-margin-top: 100px; }
   @media (min-width: 600px) { main { padding: 28px 32px; } header h1 { font-size: 19px; } }
   .empty { color: var(--muted); text-align: center; padding: 50px 16px; }
-  .md h1 { font-size: 19px; margin: 2px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .md h1 { font-size: 19px; margin: 2px 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
   .md h2 { font-size: 17px; margin: 22px 0 10px; }
   .md h3 { font-size: 15px; margin: 18px 0 8px; }
   .md p, .md li { font-size: 15px; }
-  .md table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; display: block; overflow-x: auto; white-space: nowrap; }
+  .md table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; display: block; overflow-x: auto;
+    white-space: nowrap; -webkit-overflow-scrolling: touch; }
   .md th, .md td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
   .md th { background: var(--bg); }
   .md blockquote { border-left: 3px solid var(--accent); background: var(--accent-soft);
@@ -128,7 +144,6 @@
   /* ── 持仓编辑 ── */
   .note { font-size: 12px; color: var(--muted); background: var(--card); border: 1px solid var(--border);
     border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
-  .sec-title { font-size: 15px; font-weight: 600; margin: 16px 0 8px; }
   .stock-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
   .stock-card .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .stock-card .name { font-weight: 600; font-size: 15px; }
@@ -154,8 +169,8 @@
     font: inherit; font-size: 13px; background: var(--bg); margin-bottom: 10px; }
   .hidden { display: none !important; }
   /* ── 搜索 ── */
-  .searchbtn { border: 1px solid var(--border); background: var(--card); color: var(--muted);
-    border-radius: 10px; padding: 9px 11px; font: inherit; font-size: 13px; cursor: pointer;
+  .searchbtn { min-height: 40px; border: 1px solid var(--border); background: var(--card); color: var(--muted);
+    border-radius: 10px; padding: 9px 13px; font: inherit; font-size: 13px; cursor: pointer;
     transition: color .15s ease, border-color .15s ease; }
   .searchbtn:hover, .searchbtn.on { color: var(--accent); border-color: var(--accent); }
   .searchrow { margin-bottom: 10px; }
@@ -165,21 +180,21 @@
   /* ── 加载骨架 ── */
   .skel { padding: 6px 0; }
   .skel i { display: block; height: 13px; border-radius: 6px; margin-bottom: 12px;
-    background: linear-gradient(90deg, #eef1f4 25%, #f7f9fb 50%, #eef1f4 75%);
+    background: linear-gradient(90deg, var(--sk1) 25%, var(--sk2) 50%, var(--sk1) 75%);
     background-size: 200% 100%; animation: shimmer 1.2s infinite linear; }
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
   /* ── 持仓：未保存提示条 ── */
   .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 10px 16px; background: var(--card); border-top: 1px solid var(--border);
-    box-shadow: 0 -4px 16px rgba(31,35,40,.08); font-size: 13px; color: var(--warn); }
+    box-shadow: 0 -4px 16px var(--shadow); font-size: 13px; color: var(--warn); }
   .savebar .savebtn { width: auto; margin: 0; padding: 8px 22px; }
   .savebar button:disabled { opacity: .6; cursor: default; }
   .dirty-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--warn); margin-right: 6px; vertical-align: middle; }
   /* ── 回到顶部 ── */
   .totop { position: fixed; right: 14px; bottom: 20px; z-index: 24; width: 40px; height: 40px;
     border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--muted);
-    font-size: 17px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(31,35,40,.10);
+    font-size: 17px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px var(--shadow);
     transition: opacity .2s ease, transform .2s ease; }
   .totop:hover { color: var(--accent); border-color: var(--accent); }
   /* ── 移动端底部导航 ── */
@@ -196,6 +211,7 @@
     .tb.active { color: var(--accent); font-weight: 600; }
     body { padding-bottom: 68px; }
     .savebar { bottom: 56px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+    .filterinfo { flex-basis: 100%; margin-left: 0; }
     .totop { bottom: 76px; }
     .savebar:not(.hidden) ~ .totop { bottom: 126px; }
     .navlink { display: none; }
@@ -209,23 +225,23 @@
     <a class="navlink" href="index.html">← 新闻首页</a>
     <div class="sub" id="updated"></div>
   </div>
-  <div class="tabs">
-    <button class="tab active" id="tabbtn-report" onclick="switchTab('report')">报告</button>
-    <button class="tab" id="tabbtn-holdings" onclick="switchTab('holdings')">持仓编辑</button>
+  <div class="tabs" role="tablist" aria-label="页面切换">
+    <button class="tab active" role="tab" aria-selected="true" id="tabbtn-report" onclick="switchTab('report')">报告</button>
+    <button class="tab" role="tab" aria-selected="false" id="tabbtn-holdings" onclick="switchTab('holdings')">持仓编辑</button>
   </div>
 </header>
 <div class="wrap">
   <div id="tab-report">
     <div class="filterbar">
-      <div class="mkt" id="mktSwitch">
-        <button class="mktbtn active" id="mkt-cn" onclick="switchMarket('cn')">A股港股</button>
-        <button class="mktbtn" id="mkt-us" onclick="switchMarket('us')">美股</button>
+      <div class="mkt" id="mktSwitch" role="group" aria-label="市场切换">
+        <button class="mktbtn active" id="mkt-cn" aria-pressed="true" onclick="switchMarket('cn')">A股港股</button>
+        <button class="mktbtn" id="mkt-us" aria-pressed="false" onclick="switchMarket('us')">美股</button>
       </div>
       <button class="datebtn" id="dateBtn" onclick="toggleCalendar()" aria-haspopup="dialog">
         <span>📅</span><span id="dateBtnLabel">最新报告</span><span class="caret">▾</span>
       </button>
       <button class="clearbtn hidden" id="clearBtn" onclick="clearFilter()">✕ 清除筛选</button>
-      <button class="searchbtn" id="searchBtn" onclick="toggleSearch()" aria-label="搜索报告">🔍</button>
+      <button class="searchbtn" id="searchBtn" onclick="toggleSearch()" aria-label="搜索报告" aria-expanded="false" aria-controls="searchRow">🔍</button>
       <span class="filterinfo" id="filterInfo"></span>
     </div>
     <div class="searchrow hidden" id="searchRow">
@@ -259,9 +275,9 @@
   <button class="savebtn" id="savebar-btn" onclick="saveHoldings()">保存</button>
 </div>
 <button class="totop hidden" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">↑</button>
-<nav class="tabbar">
+<nav class="tabbar" aria-label="主导航">
   <a class="tb" href="index.html">新闻</a>
-  <button class="tb active" id="tb-report" onclick="switchTab('report')">报告</button>
+  <button class="tb active" id="tb-report" aria-current="page" onclick="switchTab('report')">报告</button>
   <button class="tb" id="tb-holdings" onclick="switchTab('holdings')">持仓</button>
 </nav>
 <script>
@@ -294,8 +310,12 @@ function switchTab(name) {
   document.getElementById('tab-holdings').classList.toggle('hidden', name !== 'holdings');
   document.getElementById('tabbtn-report').classList.toggle('active', name === 'report');
   document.getElementById('tabbtn-holdings').classList.toggle('active', name === 'holdings');
+  document.getElementById('tabbtn-report').setAttribute('aria-selected', name === 'report' ? 'true' : 'false');
+  document.getElementById('tabbtn-holdings').setAttribute('aria-selected', name === 'holdings' ? 'true' : 'false');
   document.getElementById('tb-report').classList.toggle('active', name === 'report');
   document.getElementById('tb-holdings').classList.toggle('active', name === 'holdings');
+  if (name === 'report') document.getElementById('tb-report').setAttribute('aria-current', 'page');
+  else document.getElementById('tb-report').removeAttribute('aria-current');
   if (name === 'holdings') initHoldings();
   syncUrl();
 }
@@ -343,7 +363,7 @@ function load() {
   fetchText('reports/index.json')
     .then(({ text }) => {
       const d = JSON.parse(text);
-      REPORTS = d.reports || [];
+      REPORTS = (d.reports || []).filter(r => r && typeof r.date === 'string' && r.file);
       document.getElementById('updated').textContent = d.generatedAt ? ('更新于 ' + d.generatedAt) : '';
       document.getElementById('mkt-cn').classList.toggle('active', SELECTED_MARKET === 'cn');
       document.getElementById('mkt-us').classList.toggle('active', SELECTED_MARKET === 'us');
@@ -353,6 +373,7 @@ function load() {
     })
     .catch(() => {
       document.getElementById('picker').innerHTML = '<div class="empty" style="padding:14px">索引加载失败，请稍后下拉刷新重试</div>';
+      document.getElementById('main').setAttribute('aria-busy', 'false');
       document.getElementById('main').innerHTML =
         '<div class="empty">网络波动，报告列表未加载<br><br>' +
         '<button class="clearbtn" onclick="load()">重试</button></div>';
@@ -393,6 +414,8 @@ function switchMarket(m) {
   CAL_MONTH = null;
   document.getElementById('mkt-cn').classList.toggle('active', m === 'cn');
   document.getElementById('mkt-us').classList.toggle('active', m === 'us');
+  document.getElementById('mkt-cn').setAttribute('aria-pressed', m === 'cn' ? 'true' : 'false');
+  document.getElementById('mkt-us').setAttribute('aria-pressed', m === 'us' ? 'true' : 'false');
   buildDateCounts();
   renderPicker();
   syncUrl();
@@ -415,6 +438,7 @@ function renderPicker() {
     : '暂无报告，监控任务运行后会自动发布';
   if (!marketReports().length) {
     picker.innerHTML = '<div class="empty" style="padding:14px">' + emptyMsg + '</div>';
+    main.setAttribute('aria-busy', 'false');
     main.innerHTML = '<div class="empty">' + emptyMsg + '</div>';
     document.getElementById('dateBtnLabel').textContent = '最新报告';
     document.getElementById('clearBtn').classList.add('hidden');
@@ -429,6 +453,7 @@ function renderPicker() {
     date = null;
     if (!items.length) {
       picker.innerHTML = '';
+      main.setAttribute('aria-busy', 'false');
       main.innerHTML = '<div class="empty">没有匹配「' + esc(QUERY) + '」的报告<br><br>' +
         '<button class="clearbtn" onclick="clearSearch()">清除搜索</button></div>';
       CURRENT_LIST = []; CURRENT = null;
@@ -440,6 +465,13 @@ function renderPicker() {
     items = dateItems(date);
   }
   CURRENT_LIST = items;
+  if (!items.length) {
+    picker.innerHTML = '';
+    main.setAttribute('aria-busy', 'false');
+    main.innerHTML = '<div class="empty">该日期暂无报告内容</div>';
+    updateFilterUI(date, 0);
+    return;
+  }
   picker.innerHTML = renderRows(items);
   let idx = 0;
   if (PENDING_SESSION) {
@@ -477,6 +509,7 @@ function toggleSearch() {
   const willOpen = row.classList.contains('hidden');
   row.classList.toggle('hidden', !willOpen);
   document.getElementById('searchBtn').classList.toggle('on', willOpen);
+  document.getElementById('searchBtn').setAttribute('aria-expanded', willOpen ? 'true' : 'false');
   if (willOpen) document.getElementById('q').focus();
   else if (QUERY) clearSearch();
 }
@@ -490,6 +523,7 @@ function clearSearch() {
   if (inp) inp.value = '';
   document.getElementById('searchRow').classList.add('hidden');
   document.getElementById('searchBtn').classList.remove('on');
+  document.getElementById('searchBtn').setAttribute('aria-expanded', 'false');
   renderPicker();
 }
 
@@ -530,7 +564,7 @@ function renderCalendar() {
     if (ds === todayStr) cls.push('today');
     if (ds === SELECTED_DATE) cls.push('sel');
     html += '<button class="' + cls.join(' ') + '"' +
-      (c ? ' onclick="pickDate(\'' + ds + '\')"' : ' aria-disabled="true"') +
+      (c ? ' onclick="pickDate(\'' + ds + '\')"' : ' disabled') +
       ' aria-label="' + ds + (c ? '，' + c + ' 篇报告' : '，无报告') + '">' + d +
       (c ? '<span class="badge">' + c + '</span>' : '') + '</button>';
   }
@@ -567,11 +601,13 @@ async function show(r, opts) {
   if (!r) return;
   CURRENT = r;
   const main = document.getElementById('main');
+  main.setAttribute('aria-busy', 'true');
   main.innerHTML = skeleton();
   try {
     const { text, via } = await fetchText(r.file);
     if (CURRENT !== r) return;
     main.innerHTML = '<div class="md">' + marked.parse(text) + '</div>';
+    main.setAttribute('aria-busy', 'false');
     if (via > 0) {
       const tip = document.createElement('div');
       tip.className = 'via-tip';
@@ -583,10 +619,11 @@ async function show(r, opts) {
     }
   } catch (e) {
     if (CURRENT !== r) return;
+    main.setAttribute('aria-busy', 'false');
     main.innerHTML = '<div class="empty">报告加载失败（网络波动）<br><br>' +
       '<button class="clearbtn" style="margin-bottom:12px" onclick="show(CURRENT)">重试加载</button><br>' +
-      '<a class="err-link" href="' + GH_BASE + r.file + '" target="_blank">打开报告原文（GitHub）</a><br>' +
-      '<a class="err-link" href="' + MIRROR + r.file + '" target="_blank">打开报告原文（备用镜像）</a></div>';
+      '<a class="err-link" href="' + GH_BASE + r.file + '" target="_blank" rel="noopener noreferrer">打开报告原文（GitHub）</a><br>' +
+      '<a class="err-link" href="' + MIRROR + r.file + '" target="_blank" rel="noopener noreferrer">打开报告原文（备用镜像）</a></div>';
   }
 }
 readUrl();
@@ -597,7 +634,7 @@ const DATA_OWNER = 'ericheee111', DATA_REPO = 'stock-monitor-data';
 const API = 'https://api.github.com/repos/' + DATA_OWNER + '/' + DATA_REPO + '/contents/';
 const TOKEN_KEY = 'gh_data_token';
 let FILE_SHA = null, PARSED = null;
-let HOLD_LOADED = false, DIRTY = false;
+let HOLD_LOADED = false, DIRTY = false, TOKEN_VIEW = false;
 
 const b64d = s => { const bin = atob(s.replace(/\s/g, ''));
   return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))); };
@@ -609,12 +646,18 @@ const ghHeaders = () => ({ 'Authorization': 'Bearer ' + getToken(), 'Accept': 'a
 async function initHoldings() {
   if (HOLD_LOADED) return;   /* 已加载：切回 tab 时保留未保存的修改，避免重绘覆盖 */
   const body = document.getElementById('holdings-body');
-  if (!getToken()) { body.innerHTML = tokenSetupHTML(); return; }
+  if (!getToken()) {
+    if (TOKEN_VIEW) return;  /* 已展示过令牌引导：不重复重绘，保住已输入的令牌 */
+    TOKEN_VIEW = true;
+    body.innerHTML = tokenSetupHTML();
+    return;
+  }
   body.innerHTML = '<div class="empty">加载持仓中…</div>';
   try {
     const res = await fetch(API + encodeURIComponent('持仓.md'), { headers: ghHeaders(), cache: 'no-store' });
     if (res.status === 401 || res.status === 403) {
       localStorage.removeItem(TOKEN_KEY);
+      TOKEN_VIEW = true;
       body.innerHTML = tokenSetupHTML('令牌无效或权限不足，请重新配置');
       return;
     }
@@ -651,40 +694,84 @@ function saveToken() {
     return;
   }
   localStorage.setItem(TOKEN_KEY, v);
+  TOKEN_VIEW = false;
+  HOLD_LOADED = false;
   initHoldings();
 }
 function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
+  HOLD_LOADED = false;
+  TOKEN_VIEW = true;
   document.getElementById('holdings-body').innerHTML = tokenSetupHTML('已清除本机令牌');
 }
+const DEFAULT_HEADERS = {
+  s1: ['序号', '名称', '代码', '成本价', '持仓数量/仓位', '监控重点', '上次信号状态', '备注'],
+  s2: ['序号', '名称', '代码', '关注理由', '加入日期', '上次信号状态', '备注'],
+  s3: ['序号', '名称', '代码', '成本价（HKD）', '持仓数量/仓位', '监控重点', '上次信号状态', '备注'],
+  s4: ['序号', '名称', '代码', '关注理由', '加入日期', '上次信号状态', '备注'],
+};
+const attrEsc = s => String(s == null ? '' : s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/* 表格单元格：转义管道符（否则会撑破列）与换行 */
+const cellEsc = v => String(v == null ? '' : v).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+/* 反向：按未转义的 | 切分，并把 \| 还原为 | */
+function splitRow(line) {
+  const s = String(line || '').trim().replace(/^\|/, '').replace(/\|$/, '');
+  const cells = [];
+  let cur = '';
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '\\' && s[i + 1] === '|') { cur += '|'; i++; continue; }
+    if (s[i] === '|') { cells.push(cur.trim()); cur = ''; continue; }
+    cur += s[i];
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+/* 历史遗留：旧版未转义管道符，某些行被撑成多列。多出的部分并回最后一列，避免保存时丢内容 */
+function normalizeRow(cells, n) {
+  if (!n || cells.length <= n) return cells;
+  const extra = cells.slice(n).filter(c => c && c.trim() !== '');
+  const last = cells[n - 1] + (extra.length ? ' | ' + extra.join(' | ') : '');
+  return cells.slice(0, n - 1).concat([last]);
+}
 function parseHoldings(md) {
-  const lines = md.split('\n');
-  const marks = ['## 一、', '## 二、', '## 三、', '## 四、', '## 五、'];
-  const idx = marks.map(m => lines.findIndex(l => l.startsWith(m)));
-  const pre = lines.slice(0, idx[0]).join('\n').trimEnd();
-  const tail = lines.slice(idx[4]).join('\n');
-  function grab(from, to) {
-    const seg = lines.slice(from, to === undefined ? undefined : to);
-    const title = seg[0];
+  const lines = String(md == null ? '' : md).split('\n');
+  const heads = ['## 一、', '## 二、', '## 三、', '## 四、', '## 五、'];
+  const idx = heads.map(m => lines.findIndex(l => l.startsWith(m)));
+  const found = idx.filter(i => i >= 0).sort((a, b) => a - b);
+  const firstIdx = found.length ? found[0] : lines.length;
+  const pre = lines.slice(0, firstIdx).join('\n').trimEnd();
+  const tail = idx[4] >= 0 ? lines.slice(idx[4]).join('\n') : '';
+  /* 每节的结束位置 = 下一个已存在的节标题（含「五、」），不会跨节吞内容 */
+  const nextStart = from => {
+    const after = found.filter(i => i > from);
+    return after.length ? after[0] : lines.length;
+  };
+  function grab(key, from) {
+    const def = { title: '', notes: [], header: DEFAULT_HEADERS[key].slice(), rows: [] };
+    if (from < 0) return def;
+    const seg = lines.slice(from, nextStart(from));
+    const title = seg[0] || '';
     const notes = []; const rows = []; let header = null;
     for (const l of seg.slice(1)) {
       if (l.startsWith('>')) { notes.push(l); continue; }
       if (l.startsWith('|')) {
-        const cells = l.split('|').slice(1, -1).map(c => c.trim());
+        const cells = splitRow(l);
         if (!header) header = cells;
-        else if (!cells.every(c => /^-{2,}$/.test(c))) rows.push(cells);
+        else if (!cells.every(c => /^:?-{2,}:?$/.test(c))) rows.push(normalizeRow(cells, header.length));
       }
     }
-    return { title, notes, header, rows };
+    return { title, notes, header: header || def.header, rows };
   }
   return { pre, tail,
-    s1: grab(idx[0], idx[1]), s2: grab(idx[1], idx[2]),
-    s3: grab(idx[2], idx[3]), s4: grab(idx[3], idx[4]) };
+    s1: grab('s1', idx[0]), s2: grab('s2', idx[1]),
+    s3: grab('s3', idx[2]), s4: grab('s4', idx[3]) };
 }
 function buildTable(sec) {
-  const out = ['| ' + sec.header.join(' | ') + ' |',
-               '|' + sec.header.map(() => '---').join('|') + '|'];
-  sec.rows.forEach(r => out.push('| ' + r.join(' | ') + ' |'));
+  const header = (sec.header && sec.header.length) ? sec.header : DEFAULT_HEADERS.s1;
+  const out = ['| ' + header.map(cellEsc).join(' | ') + ' |',
+               '|' + header.map(() => '---').join('|') + '|'];
+  sec.rows.forEach(r => out.push('| ' + header.map((_, i) => cellEsc(r[i])).join(' | ') + ' |'));
   return out.join('\n');
 }
 function buildMD() {
@@ -703,7 +790,7 @@ function renderEditor() {
   body.innerHTML = '<div class="note">✏️ 点开分类修改各栏，改完点「保存」。<b>保存后下一轮扫描（工作日 10:45 / 14:20）即按新持仓分析</b>。监控流程只回写「上次信号状态」列，其余列以你保存的为准。</div>' +
     secEditor('s1') + secEditor('s2') + secEditor('s3') + secEditor('s4') +
     '<button class="savebtn" id="main-save-btn" onclick="saveHoldings()">保存全部修改</button>' +
-    '<div class="status" id="save-status"></div>';
+    '<div class="status" id="save-status" role="status" aria-live="polite"></div>';
 }
 function secEditor(key) {
   const label = { s1: 'A股持仓', s2: 'A股自选', s3: '港股持仓', s4: '港股自选' }[key];
@@ -724,10 +811,10 @@ function rowCard(key, r, i, header) {
   header.forEach((h, ci) => {
     const ro = (ci === 0) ? ' readonly style="color:var(--muted)"' : '';
     fields += '<div' + (h.includes('监控') || h.includes('关注') || h.includes('备注') ? ' class="full"' : '') +
-      '><label>' + h + '</label><input data-sec="' + key + '" data-row="' + i + '" data-col="' + ci + '" value="' +
-      String(r[ci] || '').replace(/"/g, '&quot;') + '"' + ro + ' oninput="markDirty()"></div>';
+      '><label>' + esc(h) + '</label><input data-sec="' + key + '" data-row="' + i + '" data-col="' + ci + '" value="' +
+      attrEsc(r[ci]) + '"' + ro + ' oninput="markDirty()"></div>';
   });
-  return '<div class="stock-card"><div class="head"><span class="name">' + (i + 1) + '. ' + (r[1] || '（未命名）') + '</span>' +
+  return '<div class="stock-card"><div class="head"><span class="name">' + (i + 1) + '. ' + esc(r[1] || '（未命名）') + '</span>' +
     '<button class="del" onclick="delRow(\'' + key + '\',' + i + ')">删除</button></div>' +
     '<div class="fields">' + fields + '</div></div>';
 }
@@ -766,10 +853,6 @@ function renderList(key) {
   document.getElementById('list-' + key).innerHTML = empty +
     sec.rows.map((r, i) => rowCard(key, r, i, sec.header)).join('');
 }
-function refresh(key) {
-  syncInputs();
-  renderList(key);
-}
 function setBusy(b) {
   ['main-save-btn', 'savebar-btn'].forEach(id => {
     const el = document.getElementById(id);
@@ -777,6 +860,7 @@ function setBusy(b) {
   });
 }
 async function saveHoldings() {
+  if (!PARSED) { const s = document.getElementById('save-status'); if (s) { s.textContent = '持仓尚未加载完成，请稍后再试'; s.className = 'status err'; } return; }
   syncInputs();
   ['s1', 's2', 's3', 's4'].forEach(key => {
     PARSED[key].rows.forEach((r, i) => { r[0] = String(i + 1); });
@@ -798,9 +882,12 @@ async function saveHoldings() {
       FILE_SHA = j2.sha;
       const remote = parseHoldings(b64d(j2.content));
       ['s1', 's2', 's3', 's4'].forEach(k => {
+        const ci = PARSED[k].header.indexOf('上次信号状态');
+        const rci = remote[k].header.indexOf('上次信号状态');
+        if (ci < 0 || rci < 0) return;   /* 该表没有状态列：跳过合并，避免写坏数据 */
         remote[k].rows.forEach(rr => {
           const mine = PARSED[k].rows.find(m => m[1] === rr[1]);
-          if (mine) mine[PARSED[k].header.indexOf('上次信号状态')] = rr[PARSED[k].header.indexOf('上次信号状态')] || '';
+          if (mine) mine[ci] = rr[rci] || '';
         });
       });
       const res2 = await fetch(API + encodeURIComponent('持仓.md'), {
